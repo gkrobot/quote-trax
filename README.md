@@ -11,7 +11,7 @@
 
 ## Features
 
-- **Library:** every quote, grouped by series and book. Search, sort (series order, newest, oldest, author, or title), and filter by series or book.
+- **Library:** every quote, newest first by default. Search, sort (newest, oldest, series order, author, or title), and filter by series or book.
 - **Add:** quotes, books, and series. A book can have an optional number in its series, including halves like 2.5.
 - **Manage:** rename or edit series and books, change their numbers, or delete them. A book can only be deleted once its quotes are gone.
 - **Stats:** totals, quotes by series, and quotes by book.
