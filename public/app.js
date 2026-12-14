@@ -225,7 +225,7 @@ $("#filter-series").addEventListener("change", () => {
 });
 $("#filter-book").addEventListener("change", renderLibrary);
 $("#filter-clear").addEventListener("click", () => {
-  $("#sort").value = "series";
+  $("#sort").value = "newest";
   $("#filter-series").value = "";
   $("#filter-book").value = "";
   renderLibrary();
