@@ -430,3 +430,6 @@ ul.bars {
   border-radius: 999px;
   background: linear-gradient(90deg, #5b7d6e, #2f4a3f);
 }
+
+/* iPhone Safari zooms into any field whose text is smaller than 16px, so keep fields at 16px. */
+input, select, textarea { font-size: 16px !important; }
