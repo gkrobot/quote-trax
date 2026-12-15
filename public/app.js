@@ -79,17 +79,27 @@ function showSetup() {
 // Tabs inside the signed-in app.
 function showTab(name) {
   for (const tab of document.querySelectorAll(".tab")) tab.hidden = tab.id !== `tab-${name}`;
-  for (const btn of document.querySelectorAll(".tab-button")) {
-    btn.setAttribute("aria-current", btn.dataset.tab === name ? "page" : "false");
+  for (const btn of document.querySelectorAll(".tab-button, .more-item")) {
+    if (btn.dataset.tab) btn.setAttribute("aria-current", btn.dataset.tab === name ? "page" : "false");
   }
+  // The More button is highlighted while one of its tabs is showing.
+  const more = document.querySelector("nav .more");
+  more.open = false;
+  $("#more-toggle").setAttribute("aria-current", more.querySelector(`[data-tab="${name}"]`) ? "page" : "false");
   if (name === "library") loadQuotes();
   if (name === "stats") loadStats();
   if (name === "add") loadSelects();
   if (name === "manage") loadManage();
 }
 
-document.querySelectorAll(".tab-button").forEach((btn) => {
+document.querySelectorAll("[data-tab]").forEach((btn) => {
   btn.addEventListener("click", () => showTab(btn.dataset.tab));
+});
+
+// Close the More menu when tapping anywhere outside it.
+document.addEventListener("click", (e) => {
+  const more = document.querySelector("nav .more");
+  if (more.open && !more.contains(e.target)) more.open = false;
 });
 
 function renderQuote(q) {

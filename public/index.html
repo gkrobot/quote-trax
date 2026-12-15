@@ -68,8 +68,13 @@
           <button type="button" data-tab="library" class="tab-button">Library</button>
           <button type="button" data-tab="stats" class="tab-button">Stats</button>
           <button type="button" data-tab="add" class="tab-button">Add</button>
-          <button type="button" data-tab="manage" class="tab-button">Manage</button>
-          <button type="button" data-tab="data" class="tab-button">Import / Export</button>
+          <details class="more">
+            <summary class="tab-button" id="more-toggle">More</summary>
+            <div class="more-menu">
+              <button type="button" data-tab="manage" class="more-item">Manage</button>
+              <button type="button" data-tab="data" class="more-item">Import / Export</button>
+            </div>
+          </details>
         </nav>
       </header>
 
