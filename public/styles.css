@@ -155,7 +155,76 @@ header nav {
   font-weight: 600;
 }
 
+/* "More" menu: Manage, Import / Export. Sits at the right end of the tab row. */
+.more {
+  position: relative;
+  margin-left: auto;
+}
+
+.more summary {
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-0.1rem);
+}
+
+.more[open] summary::after {
+  transform: rotate(-135deg) translateY(-0.05rem);
+}
+
+.more-menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  z-index: 20;
+  min-width: 11rem;
+  display: grid;
+  gap: 0.1rem;
+  background: #fff;
+  border: 1px solid #d8d5cb;
+  border-radius: 10px;
+  padding: 0.3rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.more-item {
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #333;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.more-item:hover {
+  background: #f0eee6;
+}
+
+.more-item[aria-current="page"] {
+  font-weight: 600;
+  background: #e6efe9;
+}
+
 .tab-button:focus-visible,
+.more-item:focus-visible,
 #logout:focus-visible,
 #look-toggle:focus-visible {
   outline: 2px solid #2f4a3f;
